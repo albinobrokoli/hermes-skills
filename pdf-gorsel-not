@@ -1,0 +1,59 @@
+# pdf-gorsel-not
+
+## Açıklama
+PDF dosyalarından görselleştirilmiş ders notu üretir. 
+Wiro GPT Image 2 ile infografik görsel üretip tek PDF olarak sunar.
+
+## Tetikleyici
+- "görsel not"
+- "pdf'den not çıkar" 
+- "pdf'i görselleştir"
+- Klasör adı verilince (örn: "tohumlu lab görsel not")
+
+## Google Drive Yolu
+Klasör adı verildiğinde tam yol otomatik oluşturulur:
+~/Library/CloudStorage/GoogleDrive-sinirbilimportali@gmail.com/Drive'ım/hermes-input/[klasör-adı]/
+
+## Adımlar
+
+### 1. OCR & Analiz
+- Klasördeki tüm PDF'leri tara
+- İçerikleri derinlemesiyle analiz et
+- Konuları, alt başlıkları ve önemli detayları çıkar
+- Yüzeysel kalma, her konuyu tam anla
+
+### 2. Kullanıcıya Sor
+Analiz bittikten sonra şu soruları sor:
+- "Sınav türü nedir? (vize / final / quiz)"
+- "Hangi konular veya PDF'ler ağırlıklı çıkacak?"
+
+### 3. Plan Hazırla & Onay Al
+Cevaba göre görsel planı çıkar ve kullanıcıya sun:
+- Her konuya kaç görsel ayrılacak
+- Toplam kaç sayfalık PDF olacak
+- Örnek: "Mitoz'a 3 görsel, Mayoz'a 2 görsel, Hücre zarı'na 1 görsel. Toplam 6 sayfa. Onaylıyor musun?"
+- **Onay gelmeden görsel üretme**
+
+### 4. Görsel Üretimi
+- Model: Wiro GPT Image 2
+- Kalite: low ($0.006/görsel)
+- Auth: ~/.hermes/.env'deki WIRO_API_KEY + WIRO_API_SECRET, signature auth kullan
+- Stil: infografik ve görsel ağırlıklı, düz metin değil
+- Dil: Türkçe
+- Gerektiği kadar üret — ne fazla ne eksik
+
+### 5. PDF Oluştur
+- Görselleri konu sırasına göre birleştir
+- 1 görsel = 1 sayfa
+- Kayıt yolu: ~/Desktop/hermes/gorsel-not/[klasör-adı].pdf
+
+### 6. Gönder
+- PDF'i Telegram'dan gönder
+
+## Kurallar
+- Onaysız görsel üretme
+- Yüzeysel analiz yapma, içeriği derinlemesiyle işle
+- Gereksiz fazla görsel üretme — konunun gerektirdiği kadar
+- **Döngü önleme:** Hata veya takılma olursa max 2 deneme, sonra alternatif yönteme geç
+- Gereksiz uzun düşünme, kararsızlığa girme
+- Tüm içerik Türkçe olsun
